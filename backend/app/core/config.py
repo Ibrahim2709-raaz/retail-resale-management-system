@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str = (
-        "postgresql+psycopg://rrms_user:rrms_password@localhost:5432/rrms"
+        "postgresql+psycopg://rrms_user:rrms_password@localhost:5433/rrms"
     )
 
     model_config = SettingsConfigDict(
