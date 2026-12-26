@@ -26,12 +26,12 @@ A full-stack retail management platform being developed for a real clothing resa
 - Backend linting and tests
 - Frontend linting and production build checks
 - GitHub Actions CI
+- User model and migration
+- Password hashing
+- First-administrator command (`python -m app.commands.create_admin`, run in `backend`)
 
 ### Next
 
-- Authentication foundation
-- User model and migration
-- Password hashing
 - Session-based authentication
 - Administrator and employee authorization
 - Authentication tests

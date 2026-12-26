@@ -11,6 +11,21 @@ jobs:
     name: Backend checks
     runs-on: ubuntu-latest
 
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_DB: rrms_test
+          POSTGRES_USER: rrms_user
+          POSTGRES_PASSWORD: rrms_password
+        ports:
+          - "5433:5432"
+        options: >-
+          --health-cmd "pg_isready -U rrms_user -d rrms_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     defaults:
       run:
         working-directory: backend
