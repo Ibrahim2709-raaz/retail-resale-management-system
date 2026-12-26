@@ -21,6 +21,7 @@ Server-managed sessions stored in PostgreSQL, as chosen in RRMS-SEC-001 section 
 |---|---|
 | Login identifier | Email. This is the `login` field in the physical database design. |
 | Password hashing | Argon2id |
+| Password rule | 10 to 128 characters, no forced symbols |
 | Session lifetime | 12 hours unused, 7 days at most |
 | Failed logins | After 5 wrong passwords, a short wait; never a permanent lock |
 | Forgotten password | An administrator sets a new one |
@@ -33,7 +34,7 @@ Server-managed sessions stored in PostgreSQL, as chosen in RRMS-SEC-001 section 
 Each step is reviewed before the next one starts.
 
 - [x] **1. Tidy up.** Automatic user timestamps, correct example database port, no generated files in Git, tests on a real PostgreSQL database locally and in CI.
-- [ ] **2. Passwords and first administrator.** Hash and verify passwords; command to create the first administrator. Emails are stored in lowercase so `Ali@x.com` and `ali@x.com` are one account.
+- [x] **2. Passwords and first administrator.** Hash and verify passwords; command to create the first administrator. Emails are stored in lowercase so `Ali@x.com` and `ali@x.com` are one account.
 - [ ] **3. Login and logout.** Sessions table; `/api/v1/auth/login`, `/logout`, `/me`; CSRF protection; failed-login wait.
 - [ ] **4. Permissions.** Administrator-only `/api/v1/users` endpoints; activate and deactivate; last-administrator rule.
 - [ ] **5. Screens.** Login page, signed-in shell, Users page.
